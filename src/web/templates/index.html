@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Navigator - Music Discovery</title>
+    <link rel="stylesheet" href="/static/css/style.css" />
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+  </head>
+  <body>
+    <!-- Header -->
+    <header class="header">
+      <div class="header-left">
+        <button id="sidebar-toggle" class="btn-icon mobile-only">
+          <i data-lucide="menu"></i>
+        </button>
+        <h1 class="logo">
+          <i data-lucide="music"></i>
+          Navigator
+        </h1>
+      </div>
+      <div class="header-right">
+        <div id="sync-status" class="status-indicator">
+          <i data-lucide="check-circle"></i>
+          <span>All synced</span>
+        </div>
+        <button id="theme-toggle" class="btn-icon" title="Toggle theme">
+          <i data-lucide="moon"></i>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Layout -->
+    <div class="main-layout">
+      <!-- Sidebar -->
+      <aside id="sidebar" class="sidebar">
+        <nav class="nav-menu">
+          <div class="nav-section">
+            <a href="#/" class="nav-item active" data-page="dashboard">
+              <i data-lucide="home"></i>
+              <span>Dashboard</span>
+            </a>
+            <a href="#/discover" class="nav-item" data-page="discover">
+              <i data-lucide="search"></i>
+              <span>Discover</span>
+            </a>
+            <a href="#/library" class="nav-item" data-page="library">
+              <i data-lucide="library"></i>
+              <span>Library</span>
+            </a>
+            <a href="#/analytics" class="nav-item" data-page="analytics">
+              <i data-lucide="bar-chart-2"></i>
+              <span>Analytics</span>
+            </a>
+            <a href="#/settings" class="nav-item" data-page="settings">
+              <i data-lucide="settings"></i>
+              <span>Settings</span>
+            </a>
+            <a href="#/logs" class="nav-item" data-page="logs">
+              <i data-lucide="file-text"></i>
+              <span>Logs</span>
+            </a>
+          </div>
+
+          <div class="nav-section">
+            <div class="nav-label">Quick Actions</div>
+            <button class="nav-button" id="btn-discover-now">
+              <i data-lucide="play"></i>
+              <span>Run Discovery</span>
+            </button>
+            <button class="nav-button" id="btn-sync-now">
+              <i data-lucide="refresh-cw"></i>
+              <span>Sync Plays</span>
+            </button>
+            <button class="nav-button" id="btn-cleanup-now">
+              <i data-lucide="trash-2"></i>
+              <span>Cleanup</span>
+            </button>
+          </div>
+
+          <div class="nav-section">
+            <div class="nav-label">Status</div>
+            <div class="status-item">
+              <div class="status-dot status-active"></div>
+              <span>Daemon: <strong id="daemon-status">Running</strong></span>
+            </div>
+            <div class="status-item">
+              <i data-lucide="calendar" size="14"></i>
+              <span id="next-discovery">Next: Sun 9 AM</span>
+            </div>
+            <div class="status-item">
+              <i data-lucide="music" size="14"></i>
+              <span id="total-tracks">0 tracks</span>
+            </div>
+          </div>
+        </nav>
+      </aside>
+
+      <!-- Content Area -->
+      <main id="content" class="content">
+        <!-- Pages loaded dynamically here -->
+      </main>
+    </div>
+
+    <!-- Toast Notifications -->
+    <div id="toast-container" class="toast-container"></div>
+
+    <!-- Loading Overlay -->
+    <div id="loading-overlay" class="loading-overlay hidden">
+      <div class="spinner"></div>
+      <p>Loading...</p>
+    </div>
+
+    <!-- Scripts -->
+    <script type="module" src="/static/js/api.js"></script>
+    <script type="module" src="/static/js/app.js"></script>
+    <script>
+      // Initialize Lucide icons
+      lucide.createIcons();
+    </script>
+  </body>
+</html>
