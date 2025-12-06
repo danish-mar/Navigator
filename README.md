@@ -29,63 +29,100 @@
 
 ---
 
-## 🚀 Quick Start
+## 🚀 Quick Start (Docker-Based)
 
 ### Prerequisites
 
 ```
-# Python 3.11+, ffmpeg, yt-dlp
-sudo apt install python3 python3-pip ffmpeg
+# Docker & Docker Compose
+# Install from: https://docs.docker.com/get-docker/
+
+# Verify installation
+docker --version
+docker-compose --version
 ```
 
 ### Installation
 
 ```
-# Clone repository
-git clone https://github.com/yourusername/navigator.git
+# 1. Clone repository
+git clone https://github.com/danish-mar/navigator.git
 cd navigator
 
-# Install dependencies
-pip install uv
-uv sync
-
-# Setup configuration
+# 2. Setup configuration
 cp .env.example .env
-nano .env  # Edit with your API keys
+nano .env  # Edit with your credentials
+
+# 3. Update docker-compose.yml with your music directory
+nano docker-compose.yml
+# Change: MUSIC_DIR=/path/to/your/music
+
+# 4. Build and start
+docker build -t navigator:latest .
+docker-compose up -d
 ```
 
 ### Configuration
 
+Edit `.env` with your details:
+
 ```
-# Last.fm (Required)
+# Last.fm (Required - get from: https://www.last.fm/api/account/create)
 LASTFM_API_KEY=your_api_key_here
 LASTFM_USERNAME=your_username
 
-# Navidrome (Optional)
-NAVIDROME_URL=http://localhost:4533
+# Navidrome (Required)
 NAVIDROME_USERNAME=admin
 NAVIDROME_PASSWORD=your_password
 
-# Directories
-MUSIC_DIR=/path/to/music
-DISCOVERY_DIR=/path/to/music/Discovery
+# Music Directory (on your host machine)
+MUSIC_DIR=/path/to/your/music
 ```
 
-### Run
+**Note:** For Docker, keep these as-is (container paths):
 
 ```
-# Start the web server
-uv run src/api/server.py
-
-# Or run CLI commands
-uv run navigator discover    # Run discovery now
-uv run navigator cleanup     # Run cleanup now
-uv run navigator sync        # Sync with Navidrome
+NAVIDROME_URL=http://navidrome:4533
+DISCOVERY_DIR=/music/Discovery
+ROUGH_DIR=/music/Rough
 ```
 
-**Web UI:** http://localhost:8000
+### Access
 
----
+**Navigator Dashboard:** http://localhost:8000  
+**Navidrome:** http://localhost:4533  
+**API Documentation:** http://localhost:8000/docs
+
+### Common Commands
+
+```
+# View logs
+docker-compose logs -f navigator
+
+# Restart Navigator
+docker-compose restart navigator
+
+# Stop all services
+docker-compose down
+
+# Rebuild after code changes
+docker build -t navigator:latest . && docker-compose up -d
+
+# Access container shell
+docker exec -it navigator bash
+```
+
+### For Existing Navidrome Users
+
+Already running Navidrome? Just add Navigator:
+
+```
+# Add to your existing docker-compose.yml
+docker build -t navigator:latest .
+docker-compose up -d navigator
+```
+
+Make sure Navigator uses the same music volume as your Navidrome container!
 
 ## 🎯 Usage
 
@@ -104,24 +141,6 @@ Use the web UI to:
 - Browse your library with album art
 - View analytics and insights
 - Manage settings
-
----
-
-## 📁 Project Structure
-
-```
-navigator/
-├── src/
-│   ├── core/           # Core logic (discovery, cleanup, sync)
-│   ├── api/            # FastAPI server & client APIs
-│   ├── utils/          # Utilities (downloader, scheduler)
-│   └── web/            # Frontend (HTML/CSS/JS)
-├── data/               # Database & logs
-└── music/
-    └── Discovery/      # Downloaded tracks organized by week
-```
-
----
 
 ## 🎨 Screenshots
 
